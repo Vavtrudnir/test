@@ -19,6 +19,22 @@
   font-size: 1rem;
 }
 
+/* Example data banner */
+.example-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: #fff8e1;
+  border: 1px solid #f0c040;
+  border-left: 4px solid #f0a800;
+  border-radius: var(--radius-lg);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
+  color: #5a4000;
+}
+
 /* Toast / error message */
 .toast {
   position: fixed;

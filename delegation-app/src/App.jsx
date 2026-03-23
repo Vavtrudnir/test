@@ -6,6 +6,11 @@ import PrintHeader from './components/PrintHeader'
 import Toolbar from './components/Toolbar'
 import StaffTable from './components/StaffTable'
 
+function createBlankState() {
+  const s = createDefaultState()
+  return { formMeta: { enhetNamn: '', datum: s.formMeta.datum, ansvarigSjukskoterska: '' }, staff: [] }
+}
+
 function App() {
   const [appState, setAppState] = useState(createDefaultState)
   const [errorMsg, setErrorMsg] = useState(null)
@@ -66,7 +71,9 @@ function App() {
 
   const handleLoad = () => openJSON((loaded) => setAppState(loaded), showError)
 
-  const handleClear = () => setAppState(createDefaultState())
+  const handleClear = () => setAppState(createBlankState())
+
+  const dismissExample = () => setAppState(prev => ({ ...prev, isExample: false, staff: [], formMeta: { enhetNamn: '', datum: prev.formMeta.datum, ansvarigSjukskoterska: '' } }))
 
   const handlePrint = () => window.print()
 
@@ -78,6 +85,13 @@ function App() {
       </h1>
 
       <PrintHeader formMeta={appState.formMeta} />
+
+      {appState.isExample && (
+        <div className="example-banner screen-only">
+          <span>⚠ Detta är exempeldata med påhittade personer. Radera dem innan du fyller i riktig personal.</span>
+          <button className="btn btn-primary" onClick={dismissExample}>Rensa exempeldata</button>
+        </div>
+      )}
 
       <Toolbar
         onSave={handleSave}
