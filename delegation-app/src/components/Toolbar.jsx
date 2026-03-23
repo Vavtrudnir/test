@@ -1,16 +1,4 @@
-import { useRef } from 'react'
-
 export default function Toolbar({ onSave, onLoad, onAddStaff, onClear, onPrint }) {
-  const fileInputRef = useRef(null)
-
-  const handleFileChange = (e) => {
-    const file = e.target.files[0]
-    if (file) {
-      onLoad(file)
-      e.target.value = ''
-    }
-  }
-
   return (
     <div className="toolbar screen-only" role="toolbar" aria-label="Verktygsfält">
       <div className="toolbar-group">
@@ -18,27 +6,19 @@ export default function Toolbar({ onSave, onLoad, onAddStaff, onClear, onPrint }
           className="btn btn-primary"
           onClick={onSave}
           aria-label="Spara formulär som JSON-fil"
-          title="Ladda ned formuläret som JSON"
+          title="Välj filnamn och plats"
         >
-          💾 Spara JSON
+          💾 Spara
         </button>
 
         <button
           className="btn btn-secondary"
-          onClick={() => fileInputRef.current?.click()}
+          onClick={onLoad}
           aria-label="Öppna JSON-fil"
-          title="Ladda ett sparat formulär"
+          title="Öppna ett sparat formulär"
         >
-          📂 Öppna JSON
+          📂 Öppna
         </button>
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept=".json,application/json"
-          onChange={handleFileChange}
-          style={{ display: 'none' }}
-          aria-hidden="true"
-        />
       </div>
 
       <div className="toolbar-group">

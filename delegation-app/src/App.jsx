@@ -1,17 +1,13 @@
 import { useState } from 'react'
-import { useLocalStorage } from './hooks/useLocalStorage'
 import { createDefaultState, createStaffRecord } from './data/defaultState'
-import { exportJSON, importJSON } from './utils/serialise'
+import { saveJSON, openJSON } from './utils/serialise'
 import Header from './components/Header'
 import PrintHeader from './components/PrintHeader'
 import Toolbar from './components/Toolbar'
 import StaffTable from './components/StaffTable'
 
 function App() {
-  const [appState, setAppState, clearState] = useLocalStorage(
-    'delegation-form-v1',
-    createDefaultState()
-  )
+  const [appState, setAppState] = useState(createDefaultState)
   const [errorMsg, setErrorMsg] = useState(null)
 
   const showError = (msg) => {
@@ -31,7 +27,6 @@ function App() {
       ...prev,
       staff: prev.staff.map(s => {
         if (s.id !== id) return s
-        // Support whole-object update: updateStaff(id, 'lakemedelsDelegation', {...})
         if (typeof value === 'object' && value !== null && !path.includes('.')) {
           return { ...s, [path]: value }
         }
@@ -58,16 +53,20 @@ function App() {
     }))
   }
 
-  const handleSave = () => exportJSON(appState)
-
-  const handleLoad = (file) => {
-    importJSON(file, (loaded) => setAppState(loaded), showError)
+  const handleSave = async () => {
+    const enhet = (appState.formMeta.enhetNamn || 'enhet').replace(/[^\w\u00C0-\u017E]/g, '_')
+    const datum = appState.formMeta.datum || 'odaterad'
+    const suggestedName = `delegationer-${enhet}-${datum}.json`
+    try {
+      await saveJSON(appState, suggestedName)
+    } catch (err) {
+      if (err.name !== 'AbortError') showError(`Kunde inte spara: ${err.message}`)
+    }
   }
 
-  const handleClear = () => {
-    clearState()
-    setAppState(createDefaultState())
-  }
+  const handleLoad = () => openJSON((loaded) => setAppState(loaded), showError)
+
+  const handleClear = () => setAppState(createDefaultState())
 
   const handlePrint = () => window.print()
 
