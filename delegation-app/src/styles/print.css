@@ -1,0 +1,146 @@
+@media print {
+  /* ---- Page setup ---- */
+  @page {
+    size: A4 landscape;
+    margin: 12mm 10mm;
+  }
+
+  /* ---- Hide UI chrome ---- */
+  .toolbar,
+  .remove-btn,
+  .screen-only,
+  .table-footer,
+  .col-ta-bort,
+  td:last-child,
+  th:last-child {
+    display: none !important;
+  }
+
+  /* ---- Show print-only elements ---- */
+  .print-only {
+    display: block !important;
+  }
+
+  .print-val {
+    display: inline !important;
+  }
+
+  /* Hide interactive inputs, show print-val spans instead */
+  .table-input,
+  .form-header {
+    display: none !important;
+  }
+
+  /* ---- Layout ---- */
+  body {
+    background: #fff;
+    font-size: 8pt;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000;
+  }
+
+  .app {
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  .table-wrapper {
+    box-shadow: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  /* ---- Print header ---- */
+  .print-header {
+    margin-bottom: 6mm;
+    border-bottom: 2px solid #000;
+    padding-bottom: 3mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .print-header-left h1 {
+    font-size: 13pt;
+    margin-bottom: 2mm;
+  }
+
+  .print-header-left p {
+    font-size: 8pt;
+    color: #333;
+  }
+
+  .print-header-right {
+    text-align: right;
+    font-size: 8pt;
+    color: #333;
+  }
+
+  .app-title {
+    display: none;
+  }
+
+  /* ---- Table ---- */
+  .staff-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+  }
+
+  .staff-table th,
+  .staff-table td {
+    border: 0.5pt solid #555;
+    padding: 2pt 3pt;
+    vertical-align: top;
+  }
+
+  .staff-table thead tr.group-headers th.group-lakemedel {
+    background: #dde8f5 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .staff-table thead tr.group-headers th.group-insulin {
+    background: #d9eee5 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .staff-table thead tr.sub-headers th.group-lakemedel {
+    background: #eef3fb !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .staff-table thead tr.sub-headers th.group-insulin {
+    background: #ecf5f0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .staff-table tbody tr:nth-child(even) {
+    background: #f7f7f7 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  tr {
+    page-break-inside: avoid;
+  }
+
+  /* ---- Delegation cell in print ---- */
+  .delegation-cell {
+    display: block;
+  }
+
+  .delegation-date-row label {
+    font-size: 6pt;
+  }
+
+  /* Checkboxes render natively in print */
+  input[type="checkbox"] {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
