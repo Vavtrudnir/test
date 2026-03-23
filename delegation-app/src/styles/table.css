@@ -1,0 +1,197 @@
+.table-wrapper {
+  overflow-x: auto;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.staff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+/* Column groups */
+.col-nr        { width: 36px; }
+.col-namn      { min-width: 130px; }
+.col-pers      { min-width: 110px; }
+.col-enhet     { min-width: 100px; }
+.col-del-aktiv { width: 52px; }
+.col-del-fran  { width: 110px; }
+.col-del-till  { width: 110px; }
+.col-del-ansv  { min-width: 110px; }
+.col-komm      { min-width: 120px; }
+.col-ta-bort   { width: 48px; }
+
+/* Group header rows */
+.staff-table thead tr.group-headers th {
+  padding: 0.4rem 0.5rem 0.2rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+  background: var(--color-surface);
+  border-bottom: none;
+}
+
+.staff-table thead tr.group-headers th.group-lakemedel {
+  background: #e8f4ff;
+  border-top: 3px solid var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+.staff-table thead tr.group-headers th.group-insulin {
+  background: #e8f6ef;
+  border-top: 3px solid var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Sub-column headers */
+.staff-table thead tr.sub-headers th {
+  padding: 0.4rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  border-bottom: 2px solid var(--color-border);
+  text-align: left;
+  background: var(--color-surface);
+  white-space: nowrap;
+}
+
+.staff-table thead tr.sub-headers th.group-lakemedel {
+  background: #f0f8ff;
+}
+
+.staff-table thead tr.sub-headers th.group-insulin {
+  background: #f0f8f4;
+}
+
+/* Body */
+.staff-table tbody tr {
+  border-bottom: 1px solid var(--color-border-light);
+  transition: background 0.1s;
+}
+
+.staff-table tbody tr:nth-child(even) {
+  background: var(--color-bg);
+}
+
+.staff-table tbody tr:hover {
+  background: #eef5f9;
+}
+
+.staff-table td {
+  padding: 0.35rem 0.5rem;
+  vertical-align: top;
+}
+
+.staff-table td.cell-nr {
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  vertical-align: middle;
+}
+
+/* Delegation cells */
+.delegation-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.delegation-cell-aktiv {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+}
+
+.delegation-cell-aktiv input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.delegation-cell-dates {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.delegation-date-row {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+}
+
+.delegation-date-row label {
+  color: var(--color-muted);
+  font-size: 0.7rem;
+  width: 38px;
+  flex-shrink: 0;
+}
+
+/* Table inputs */
+.table-input {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 0.25rem 0.35rem;
+  background: transparent;
+  transition: border-color 0.15s, background 0.15s;
+  font-size: 0.82rem;
+}
+
+.table-input:hover {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+
+.table-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 2px rgba(0, 95, 135, 0.12);
+}
+
+.table-input:disabled {
+  color: var(--color-muted);
+  opacity: 0.5;
+}
+
+.table-input.date-input {
+  min-width: 100px;
+}
+
+.table-input.textarea-input {
+  resize: vertical;
+  min-height: 38px;
+}
+
+/* Remove button */
+.remove-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-muted);
+  cursor: pointer;
+  padding: 0.3rem 0.4rem;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  line-height: 1;
+  transition: color 0.15s, background 0.15s;
+}
+
+.remove-btn:hover {
+  color: var(--color-danger);
+  background: var(--color-danger-light);
+}
+
+/* Add row hint */
+.table-footer {
+  display: flex;
+  justify-content: flex-start;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--color-border-light);
+}

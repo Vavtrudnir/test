@@ -1,0 +1,66 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-primary: #005f87;
+  --color-primary-dark: #004063;
+  --color-primary-light: #e0f0f8;
+  --color-accent: #006747;
+  --color-accent-light: #e0f2ec;
+  --color-border: #b0c8d4;
+  --color-border-light: #ddeaee;
+  --color-text: #1a1a1a;
+  --color-muted: #5a6b73;
+  --color-danger: #c0392b;
+  --color-danger-light: #fce8e6;
+  --color-bg: #f4f7f9;
+  --color-surface: #ffffff;
+  --font-body: 'Segoe UI', Arial, Helvetica, sans-serif;
+  --radius: 4px;
+  --radius-lg: 8px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+html {
+  font-size: 14px;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.5;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Utility classes */
+.screen-only {
+  /* visible on screen, hidden in print – handled in print.css */
+}
+
+.print-only {
+  display: none; /* shown in print via print.css */
+}
+
+.print-val {
+  display: none; /* shown in print via print.css */
+}
